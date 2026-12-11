@@ -66,19 +66,24 @@ document.addEventListener("DOMContentLoaded", function () {
         livro.capitulos.forEach((cap) => {
           const isLido = progresso.concluidos.includes(cap.arquivo);
           const isUltimo = progresso.ultimoLido && progresso.ultimoLido.arquivo === cap.arquivo;
+          const isNovaAula = Boolean(cap.nova) && !isLido && !isUltimo;
           
           let badgeHtml = "";
           if (isLido) {
             badgeHtml = `<span class="badge-status concluido">✓ Concluído</span>`;
           } else if (isUltimo) {
             badgeHtml = `<span class="badge-status lendo">📖 Lendo</span>`;
+          } else if (isNovaAula) {
+            badgeHtml = `<span class="badge-status nova-aula">✨ Nova aula</span>`;
           } else {
             badgeHtml = `<span class="badge-status novo">Novo</span>`;
           }
 
+          const btnClasse = isNovaAula ? "btn-capitulo nova-aula" : "btn-capitulo";
+
           html += `
             <li>
-              <button class="btn-capitulo" data-arquivo="${cap.arquivo}" data-titulo="${cap.titulo}">
+              <button class="${btnClasse}" data-arquivo="${cap.arquivo}" data-titulo="${cap.titulo}">
                 <div class="btn-cap-text">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                   <span>${cap.titulo}</span>
@@ -356,3 +361,120 @@ function resetButton(btnElement) {
   btnElement.style.backgroundColor = '';
   btnElement.innerHTML = btnElement.dataset.originalText || '&#9658; Ouvir';
 }
+
+// Painel Interativo: Modos Gregos a partir da Mesma Tônica
+window.selecionarTonicaModos = function (tonica) {
+  const escalasMaiores = {
+    'C':  ['C',  'D',  'E',  'F',  'G',  'A',  'B'],
+    'Db': ['Db', 'Eb', 'F',  'Gb', 'Ab', 'Bb', 'C'],
+    'D':  ['D',  'E',  'F#', 'G',  'A',  'B',  'C#'],
+    'Eb': ['Eb', 'F',  'G',  'Ab', 'Bb', 'C',  'D'],
+    'E':  ['E',  'F#', 'G#', 'A',  'B',  'C#', 'D#'],
+    'F':  ['F',  'G',  'A',  'Bb', 'C',  'D',  'E'],
+    'F#': ['F#', 'G#', 'A#', 'B',  'C#', 'D#', 'E#'],
+    'Gb': ['Gb', 'Ab', 'Bb', 'Cb', 'Db', 'Eb', 'F'],
+    'G':  ['G',  'A',  'B',  'C',  'D',  'E',  'F#'],
+    'Ab': ['Ab', 'Bb', 'C',  'Db', 'Eb', 'F',  'G'],
+    'A':  ['A',  'B',  'C#', 'D',  'E',  'F#', 'G#'],
+    'Bb': ['Bb', 'C',  'D',  'Eb', 'F',  'G',  'A'],
+    'B':  ['B',  'C#', 'D#', 'E',  'F#', 'G#', 'A#']
+  };
+
+  const configTonicas = {
+    'C': { nomePt: 'Dó (C)',  offset: 0,  pais: ['C', 'Bb', 'Ab', 'G',  'F',  'Eb', 'Db'] },
+    'D': { nomePt: 'Ré (D)',  offset: 2,  pais: ['D', 'C',  'Bb', 'A',  'G',  'F',  'Eb'] },
+    'E': { nomePt: 'Mi (E)',  offset: 4,  pais: ['E', 'D',  'C',  'B',  'A',  'G',  'F']  },
+    'F': { nomePt: 'Fá (F)',  offset: 5,  pais: ['F', 'Eb', 'Db', 'C',  'Bb', 'Ab', 'Gb'] },
+    'G': { nomePt: 'Sol (G)', offset: 7,  pais: ['G', 'F',  'Eb', 'D',  'C',  'Bb', 'Ab'] },
+    'A': { nomePt: 'Lá (A)',  offset: 9,  pais: ['A', 'G',  'F',  'E',  'D',  'C',  'Bb'] },
+    'B': { nomePt: 'Si (B)',  offset: 11, pais: ['B', 'A',  'G',  'F#', 'E',  'D',  'C']  }
+  };
+
+  const modosMeta = [
+    { nome: 'Jônio',     grau: '1º grau', passo: null,       tipo: 'maior',    tag: 'Maior',                sentimento: 'alegre, estável, luminoso e resolvido (é a própria escala maior natural).', intervals: [0,2,4,5,7,9,11,12] },
+    { nome: 'Dórico',    grau: '2º grau', passo: '−1 tom',   tipo: 'menor',    tag: 'Menor',                sentimento: 'menor sofisticado, leve e esperançoso — melancólico, mas com um brilho suave da 6ª maior.', intervals: [0,2,3,5,7,9,10,12] },
+    { nome: 'Frígio',    grau: '3º grau', passo: '−1 tom',   tipo: 'menor',    tag: 'Menor',                sentimento: 'tenso, misterioso e exótico (muito ligado à sonoridade espanhola e flamenca pela 2ª menor).', intervals: [0,1,3,5,7,8,10,12] },
+    { nome: 'Lídio',     grau: '4º grau', passo: '−½ tom',   tipo: 'maior',    tag: 'Maior',                sentimento: 'aberto, sonhador, elevado e cinematográfico (a 4ª aumentada traz sensação de leveza e magia).', intervals: [0,2,4,6,7,9,11,12] },
+    { nome: 'Mixolídio', grau: '5º grau', passo: '−1 tom',   tipo: 'maior',    tag: 'Maior',                sentimento: 'descontraído, vibrante e com balanço (muito presente no baião, blues, rock e música brasileira).', intervals: [0,2,4,5,7,9,10,12] },
+    { nome: 'Eólio',     grau: '6º grau', passo: '−1 tom',   tipo: 'menor',    tag: 'Menor Natural',        sentimento: 'introspectivo, emotivo e nostálgico (é a própria escala menor natural).', intervals: [0,2,3,5,7,8,10,12] },
+    { nome: 'Lócrio',    grau: '7º grau', passo: '−1 tom',   tipo: 'diminuto', tag: 'Meio-diminuto (m7b5)', sentimento: 'instável, sombrio e cheio de suspense — pede resolução para outro acorde.', intervals: [0,1,3,5,6,8,10,12] }
+  ];
+
+  const cfg = configTonicas[tonica];
+  if (!cfg) return;
+
+  if (typeof window.stopScale === 'function') window.stopScale();
+
+  // Atualiza botões ativos
+  const selector = document.getElementById('modos-tonica-selector');
+  if (selector) {
+    selector.querySelectorAll('.btn-tonica').forEach(btn => {
+      btn.classList.toggle('ativo', btn.getAttribute('data-tonica') === tonica);
+    });
+  }
+
+  // Atualiza textos do diagrama SVG
+  const svgCentro = document.getElementById('svg-tonica-centro');
+  if (svgCentro) svgCentro.textContent = tonica;
+
+  cfg.pais.forEach((pai, idx) => {
+    const el = document.getElementById('svg-ton-' + idx);
+    if (el) el.textContent = pai;
+  });
+
+  // Atualiza títulos
+  const tituloEl = document.getElementById('modos-titulo-tonica');
+  const textoEl = document.getElementById('modos-texto-tonica');
+  if (tituloEl) tituloEl.textContent = cfg.nomePt;
+  if (textoEl) textoEl.textContent = cfg.nomePt;
+
+  // Atualiza lista de cards dos 7 modos
+  const listaEl = document.getElementById('modos-lista-cards');
+  if (!listaEl) return;
+
+  let html = '';
+  modosMeta.forEach((m, idx) => {
+    const pai = cfg.pais[idx];
+    const escalaPai = escalasMaiores[pai] || [];
+    // Rotaciona a escala do tom pai começando no grau correspondente (idx)
+    const notasModo = [];
+    for (let i = 0; i < 7; i++) {
+      notasModo.push(escalaPai[(idx + i) % 7]);
+    }
+    notasModo.push(notasModo[0]); // oitava
+
+    // Monta os semitons subindo e descendo transpostos para a tônica
+    const up = m.intervals.map(n => n + cfg.offset);
+    const down = up.slice(0, -1).reverse();
+    const seqAudio = JSON.stringify(up.concat(down));
+
+    let regraHtml = '';
+    if (idx === 0) {
+      regraHtml = `<strong>Referência (Tônica):</strong> Escala no tom de <strong>${pai}</strong> (${m.grau} de ${pai}), tocada de <strong>${tonica} até ${tonica}</strong>.<br><em>Sentimento:</em> ${m.sentimento}`;
+    } else {
+      const paiAnterior = cfg.pais[idx - 1];
+      const extraLocrio = idx === 6
+        ? ` Possui 3ª menor e 5ª diminuta. Descendo mais <strong>−½ tom</strong>, voltamos para <strong>${tonica}</strong>.`
+        : '';
+      regraHtml = `<strong>${m.passo} (de ${paiAnterior} para ${pai}):</strong> Escala no tom de <strong>${pai}</strong> (${m.grau} de ${pai}), tocada de <strong>${tonica} até ${tonica}</strong>.${extraLocrio}<br><em>Sentimento:</em> ${m.sentimento}`;
+    }
+
+    const cardClass = m.tipo === 'maior' ? 'modo-card' : `modo-card ${m.tipo}`;
+
+    html += `
+      <div class="${cardClass}">
+        <div class="modo-card-top">
+          <div>
+            <span class="modo-nome">${idx + 1}. ${tonica} ${m.nome}</span>
+            <span class="modo-tag ${m.tipo}">${m.tag}</span>
+          </div>
+          <button class="play-btn" onclick="playScale(${seqAudio}, this)">&#9658; Ouvir</button>
+        </div>
+        <div class="modo-regra">${regraHtml}</div>
+        <div class="modo-notas">${notasModo.join(' — ')}</div>
+      </div>
+    `;
+  });
+
+  listaEl.innerHTML = html;
+};

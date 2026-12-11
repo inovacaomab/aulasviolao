@@ -23,7 +23,8 @@ const bibliotecaData = [
         titulo: "Fundamentos das Escalas",
         capitulos: [
           { titulo: "1. A Escala Maior Natural", arquivo: "livros/escalas/01-escala-maior.html" },
-          { titulo: "2. Escala Maior, Menores e Exóticas", arquivo: "livros/escalas/02-maior-menores-e-exoticas.html" }
+          { titulo: "2. Escala Maior, Menores e Exóticas", arquivo: "livros/escalas/02-maior-menores-e-exoticas.html" },
+          { titulo: "3. Modos Gregos a partir da Mesma Tônica", arquivo: "livros/escalas/03-modos-gregos-mesma-tonica.html", nova: true }
         ]
       }
     ]
