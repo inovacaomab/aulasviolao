@@ -1,0 +1,409 @@
+<style>
+.modos-lesson {
+  font-family: inherit;
+  line-height: 1.65;
+}
+.modos-dica-box {
+  background-color: #f0f4f8;
+  border-left: 4px solid #2b78e4;
+  padding: 16px 20px;
+  margin: 1.5rem 0 2rem 0;
+  border-radius: 0 8px 8px 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.98rem;
+}
+.modos-painel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 1.8rem 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.modos-painel-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.modos-painel-header strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.modos-painel-header small {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+.tonica-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 20px 0;
+}
+.btn-tonica {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 46px;
+}
+.btn-tonica:hover {
+  background: #e2e8f0;
+}
+.btn-tonica.ativo {
+  background: #2b78e4;
+  color: #ffffff;
+  border-color: #2b78e4;
+  box-shadow: 0 2px 8px rgba(43, 120, 228, 0.3);
+}
+.modos-svg-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 18px 0;
+  overflow-x: auto;
+}
+.modos-svg-wrap svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+.modos-formula {
+  text-align: center;
+  font-family: monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+.modos-formula span {
+  color: #d62728;
+}
+.modos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 1.5rem 0 2rem 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.modo-card {
+  background: #fdfdfd;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2b78e4;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.modo-card.menor {
+  border-left-color: #7c3aed;
+}
+.modo-card.diminuto {
+  border-left-color: #dc2626;
+}
+.modo-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modo-nome {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.modo-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.modo-tag.maior {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.modo-tag.menor {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+.modo-tag.diminuto {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.modo-regra {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 4px 0 8px 0;
+}
+.modo-regra strong {
+  color: #0f172a;
+}
+.modo-notas {
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.play-btn {
+  cursor: pointer;
+  background-color: #2b78e4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.2s;
+}
+.play-btn:hover {
+  background-color: #1c5baf;
+}
+</style>
+
+<div class="modos-lesson">
+  <h1>Modos Gregos a partir da Mesma Tônica</h1>
+
+  <p>A maioria dos métodos ensina os <strong>Modos Gregos</strong> usando apenas a escala de Dó Maior — tocando de Dó a Dó (Jônio), de Ré a Ré (Dórico), de Mi a Mi (Frígio) e assim por diante. Na prática, porém, essa abordagem costuma ser confusa e pouco aplicável: o ouvido continua ouvindo "Dó Maior" e o aluno não consegue perceber a identidade real de cada modo.</p>
+
+  <p>Quando mantemos a <strong>mesma tônica fixa</strong> para todos os sete modos, tudo muda: as diferenças entre eles ficam claras na hora e, o mais importante, você passa a sentir claramente o <strong>clima emocional e o sentimento</strong> que a sonoridade de cada modo grego expressa.</p>
+
+  <div class="modos-dica-box">
+    <strong>A dica prática (sem precisar decorar dezenas de desenhos):</strong> Escolha uma nota como <strong>Tônica</strong> (ex.: Dó). Para descobrir qual <strong>escala maior geradora</strong> serve de referência para cada modo — tocando sempre da tônica até a próxima oitava dela — basta caminhar de forma <strong>decrescente</strong> na ordem: <strong>−1 tom, −1 tom, −½ tom, −1 tom, −1 tom, −1 tom, −½ tom</strong>.
+    <p style="margin: 10px 0 0 0; padding-top: 10px; border-top: 1px solid rgba(43, 120, 228, 0.2); font-size: 0.92rem; color: #334155;">
+      <strong>Lembrete importante:</strong> Usar a <em>escala maior geradora</em> é apenas um <strong>atalho mental</strong> para encontrar rapidamente as notas (a armadura de clave). O resultado musical — o modo grego em si — terá sempre o seu próprio caráter e personalidade: <strong>Maior</strong> (Jônio, Lídio e Mixolídio), <strong>Menor</strong> (Dórico, Frígio e Eólio) ou <strong>Meio-diminuto</strong> (Lócrio, com 3ª menor e 5ª diminuta).
+    </p>
+  </div>
+
+  <!-- PAINEL INTERATIVO -->
+  <div class="modos-painel">
+    <div class="modos-painel-header">
+      <strong>Painel Interativo: Escolha a Tônica</strong>
+      <small>Troque a nota abaixo e veja o diagrama e os 7 modos se atualizarem automaticamente.</small>
+    </div>
+
+    <div class="tonica-selector" id="modos-tonica-selector">
+      <button type="button" class="btn-tonica ativo" data-tonica="C" onclick="selecionarTonicaModos('C')">C (Dó)</button>
+      <button type="button" class="btn-tonica" data-tonica="D" onclick="selecionarTonicaModos('D')">D (Ré)</button>
+      <button type="button" class="btn-tonica" data-tonica="E" onclick="selecionarTonicaModos('E')">E (Mi)</button>
+      <button type="button" class="btn-tonica" data-tonica="F" onclick="selecionarTonicaModos('F')">F (Fá)</button>
+      <button type="button" class="btn-tonica" data-tonica="G" onclick="selecionarTonicaModos('G')">G (Sol)</button>
+      <button type="button" class="btn-tonica" data-tonica="A" onclick="selecionarTonicaModos('A')">A (Lá)</button>
+      <button type="button" class="btn-tonica" data-tonica="B" onclick="selecionarTonicaModos('B')">B (Si)</button>
+    </div>
+
+    <!-- Diagrama Circular (recriando fielmente o desenho do quadro) -->
+    <div class="modos-svg-wrap">
+      <svg viewBox="0 0 480 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama circular dos modos gregos a partir da mesma tônica">
+        <defs>
+          <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+          </marker>
+          <marker id="seta-azul" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b78e4" />
+          </marker>
+        </defs>
+
+        <!-- Centro: TÔNICA -->
+        <rect x="180" y="178" width="120" height="44" rx="10" fill="#eff6ff" stroke="#2b78e4" stroke-width="2.5" />
+        <text x="240" y="205" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">TÔNICA: <tspan id="svg-tonica-centro">C</tspan></text>
+        <line x1="240" y1="178" x2="240" y2="106" stroke="#2b78e4" stroke-width="2.2" marker-end="url(#seta-azul)" />
+
+        <!-- 1. JÔNIO (Topo) -->
+        <rect x="184" y="24" width="112" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="240" y="49" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-0">C</tspan></text>
+        <text x="240" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#2b78e4">JÔNIO</text>
+        <line x1="214" y1="89" x2="266" y2="89" stroke="#2b78e4" stroke-width="2" />
+
+        <!-- Seta Jônio -> Dórico (-1) -->
+        <path d="M 302 44 Q 345 44 358 84" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="345" y="54" font-size="13" font-weight="800" fill="#d62728">-1</text>
+
+        <!-- 2. DÓRICO (Direita Superior) -->
+        <rect x="318" y="92" width="114" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="375" y="117" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-1">Bb</tspan></text>
+        <text x="375" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">DÓRICO</text>
+
+        <!-- Seta Dórico -> Frígio (-1) -->
+        <path d="M 434 118 Q 456 146 436 184" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="452" y="158" font-size="13" font-weight="800" fill="#d62728">-1</text>
+
+        <!-- 3. FRÍGIO (Direita Meio) -->
+        <rect x="334" y="190" width="114" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="391" y="215" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-2">Ab</tspan></text>
+        <text x="391" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">FRÍGIO</text>
+
+        <!-- Seta Frígio -> Lídio (-1/2) -->
+        <path d="M 412 252 Q 418 286 382 302" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="415" y="288" font-size="13" font-weight="800" fill="#d62728">-½</text>
+
+        <!-- 4. LÍDIO (Direita Inferior) -->
+        <rect x="268" y="294" width="108" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="322" y="319" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-3">G</tspan></text>
+        <text x="322" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">LÍDIO</text>
+
+        <!-- Seta Lídio -> Mixolídio (-1) -->
+        <path d="M 264 334 Q 238 352 214 352" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="242" y="368" font-size="13" font-weight="800" fill="#d62728">-1</text>
+
+        <!-- 5. MIXOLÍDIO (Base Esquerda) -->
+        <rect x="102" y="330" width="108" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="156" y="355" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-4">F</tspan></text>
+        <text x="156" y="386" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">MIXOLÍDIO</text>
+
+        <!-- Seta Mixolídio -> Eólio (-1) -->
+        <path d="M 96 346 Q 58 332 62 292" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="45" y="330" font-size="13" font-weight="800" fill="#d62728">-1</text>
+
+        <!-- 6. EÓLIO (Esquerda Inferior) -->
+        <rect x="26" y="244" width="112" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="82" y="269" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-5">Eb</tspan></text>
+        <text x="82" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">EÓLIO</text>
+
+        <!-- Seta Eólio -> Lócrio (-1) -->
+        <path d="M 74 220 L 74 176" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="48" y="203" font-size="13" font-weight="800" fill="#d62728">-1</text>
+
+        <!-- 7. LÓCRIO (Esquerda Superior) -->
+        <rect x="26" y="130" width="112" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="82" y="155" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOM: <tspan id="svg-ton-6">Db</tspan></text>
+        <text x="82" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">LÓCRIO</text>
+
+        <!-- Seta Lócrio -> Jônio (-1/2) -->
+        <path d="M 94 106 Q 112 52 176 44" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#seta)" />
+        <text x="114" y="64" font-size="13" font-weight="800" fill="#d62728">-½</text>
+      </svg>
+    </div>
+
+    <div class="modos-formula">
+      T &nbsp;<span>−1</span> &nbsp;<span>−1</span> &nbsp;<span>−½</span> &nbsp;<span>−1</span> &nbsp;<span>−1</span> &nbsp;<span>−1</span> &nbsp;<span>−½</span>
+    </div>
+  </div>
+
+  <h2>Os 7 Modos a partir de <span id="modos-titulo-tonica">Dó (C)</span></h2>
+  <p>Veja abaixo como cada modo é formado mantendo sempre a nota <strong id="modos-texto-tonica">Dó (C)</strong> como ponto de partida e chegada (da tônica até a próxima oitava). Clique em <strong>▶ Ouvir</strong> para sentir a mudança de cor sonora em cada modo:</p>
+
+  <div class="modos-lista" id="modos-lista-cards">
+    <!-- 1. Jônio -->
+    <div class="modo-card">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">1. C Jônio</span>
+          <span class="modo-tag maior">Maior</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,2,4,5,7,9,11,12,11,9,7,5,4,2,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>Referência (Tônica):</strong> Escala no tom de <strong>C</strong> (1º grau de C), tocada de <strong>C até C</strong>.<br><em>Sentimento:</em> alegre, estável, luminoso e resolvido (é a própria escala maior natural).</div>
+      <div class="modo-notas">C — D — E — F — G — A — B — C</div>
+    </div>
+
+    <!-- 2. Dórico -->
+    <div class="modo-card menor">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">2. C Dórico</span>
+          <span class="modo-tag menor">Menor</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,2,3,5,7,9,10,12,10,9,7,5,3,2,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>−1 tom (de C para Bb):</strong> Escala no tom de <strong>Bb</strong> (2º grau de Bb), tocada de <strong>C até C</strong>.<br><em>Sentimento:</em> menor sofisticado, leve e esperançoso — melancólico, mas com um brilho suave da 6ª maior.</div>
+      <div class="modo-notas">C — D — Eb — F — G — A — Bb — C</div>
+    </div>
+
+    <!-- 3. Frígio -->
+    <div class="modo-card menor">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">3. C Frígio</span>
+          <span class="modo-tag menor">Menor</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,1,3,5,7,8,10,12,10,8,7,5,3,1,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>−1 tom (de Bb para Ab):</strong> Escala no tom de <strong>Ab</strong> (3º grau de Ab), tocada de <strong>C até C</strong>.<br><em>Sentimento:</em> tenso, misterioso e exótico (muito ligado à sonoridade espanhola e flamenca pela 2ª menor).</div>
+      <div class="modo-notas">C — Db — Eb — F — G — Ab — Bb — C</div>
+    </div>
+
+    <!-- 4. Lídio -->
+    <div class="modo-card">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">4. C Lídio</span>
+          <span class="modo-tag maior">Maior</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,2,4,6,7,9,11,12,11,9,7,6,4,2,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>−½ tom (de Ab para G):</strong> Escala no tom de <strong>G</strong> (4º grau de G), tocada de <strong>C até C</strong>.<br><em>Sentimento:</em> aberto, sonhador, elevado e cinematográfico (a 4ª aumentada traz sensação de leveza e magia).</div>
+      <div class="modo-notas">C — D — E — F# — G — A — B — C</div>
+    </div>
+
+    <!-- 5. Mixolídio -->
+    <div class="modo-card">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">5. C Mixolídio</span>
+          <span class="modo-tag maior">Maior</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,2,4,5,7,9,10,12,10,9,7,5,4,2,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>−1 tom (de G para F):</strong> Escala no tom de <strong>F</strong> (5º grau de F), tocada de <strong>C até C</strong>.<br><em>Sentimento:</em> descontraído, vibrante e com balanço (muito presente no baião, blues, rock e música brasileira).</div>
+      <div class="modo-notas">C — D — E — F — G — A — Bb — C</div>
+    </div>
+
+    <!-- 6. Eólio -->
+    <div class="modo-card menor">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">6. C Eólio</span>
+          <span class="modo-tag menor">Menor Natural</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,2,3,5,7,8,10,12,10,8,7,5,3,2,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>−1 tom (de F para Eb):</strong> Escala no tom de <strong>Eb</strong> (6º grau de Eb), tocada de <strong>C até C</strong>.<br><em>Sentimento:</em> introspectivo, emotivo e nostálgico (é a própria escala menor natural).</div>
+      <div class="modo-notas">C — D — Eb — F — G — Ab — Bb — C</div>
+    </div>
+
+    <!-- 7. Lócrio -->
+    <div class="modo-card diminuto">
+      <div class="modo-card-top">
+        <div>
+          <span class="modo-nome">7. C Lócrio</span>
+          <span class="modo-tag diminuto">Meio-diminuto (m7b5)</span>
+        </div>
+        <button class="play-btn" onclick="playScale([0,1,3,5,6,8,10,12,10,8,6,5,3,1,0], this)">&#9658; Ouvir</button>
+      </div>
+      <div class="modo-regra"><strong>−1 tom (de Eb para Db):</strong> Escala no tom de <strong>Db</strong> (7º grau de Db), tocada de <strong>C até C</strong>. Possui 3ª menor e 5ª diminuta. Descendo mais <strong>−½ tom</strong>, voltamos para <strong>C</strong>.<br><em>Sentimento:</em> instável, sombrio e cheio de suspense — pede resolução para outro acorde.</div>
+      <div class="modo-notas">C — Db — Eb — F — Gb — Ab — Bb — C</div>
+    </div>
+  </div>
+
+  <div class="exercicio">
+    <h3>Exercício Prático: Sentindo a Cor de Cada Modo</h3>
+    <p>1. Escolha uma tônica no painel acima (comece por <strong>C</strong> ou <strong>D</strong>) e toque o bordão dessa nota no violão para deixá-lo soando como referência.</p>
+    <p>2. Toque cada um dos 7 modos da tônica até a próxima oitava usando o desenho da escala maior do tom indicado no painel.</p>
+    <p>3. Observe como a mesma nota inicial ganha "cores" completamente diferentes: do brilho sonhador do <strong>Lídio</strong> ao clima misterioso do <strong>Frígio</strong> e à tensão do <strong>Lócrio</strong>.</p>
+  </div>
+
+  <p style="text-align: right; font-weight: bold; color: #2b78e4; font-size: 1.05rem; text-transform: uppercase; margin-top: 2.5rem;">
+    Bons estudos!<br>Deus abençoe!
+  </p>
+</div>
